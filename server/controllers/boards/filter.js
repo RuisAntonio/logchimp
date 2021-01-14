@@ -14,6 +14,9 @@ exports.filter = async (req, res) => {
 			.count("posts", { as: "post_count" })
 			.from("boards")
 			.leftJoin("posts", "boards.boardId", "posts.boardId")
+			.where({
+				display: true
+			})
 			.groupBy("boards.boardId")
 			.orderBy("boards.createdAt", created)
 			.limit(limit)
